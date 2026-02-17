@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sky with Flying Birds</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+
+        .sky {
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(to bottom, #87CEEB 0%, #B0E0E6 50%, #E0F7FA 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cloud {
+            position: absolute;
+            font-size: 4rem;
+            opacity: 0.9;
+            animation: float-cloud linear infinite;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .cloud:nth-child(1) { top: 5%; animation-duration: 60s; font-size: 5rem; }
+        .cloud:nth-child(2) { top: 15%; animation-duration: 75s; animation-delay: -20s; font-size: 3.5rem; }
+        .cloud:nth-child(3) { top: 8%; animation-duration: 90s; animation-delay: -40s; font-size: 4.5rem; }
+        .cloud:nth-child(4) { top: 20%; animation-duration: 70s; animation-delay: -10s; font-size: 3rem; }
+        .cloud:nth-child(5) { top: 12%; animation-duration: 80s; animation-delay: -50s; font-size: 4rem; }
+
+        @keyframes float-cloud {
+            from {
+                left: -200px;
+            }
+            to {
+                left: 100vw;
+            }
+        }
+
+        .bird {
+            position: absolute;
+            font-size: 2.5rem;
+            animation: fly-bird linear infinite;
+            transform-origin: center;
+        }
+
+        .bird::after {
+            content: '🦅';
+        }
+
+        .bird:nth-child(6) {
+            animation-duration: 25s;
+            animation-delay: 0s;
+            top: 30%;
+        }
+
+        .bird:nth-child(7) {
+            animation-duration: 30s;
+            animation-delay: -10s;
+            top: 45%;
+        }
+
+        .bird:nth-child(8) {
+            animation-duration: 22s;
+            animation-delay: -5s;
+            top: 35%;
+        }
+
+        .bird:nth-child(9) {
+            animation-duration: 35s;
+            animation-delay: -15s;
+            top: 55%;
+        }
+
+        .bird:nth-child(10) {
+            animation-duration: 28s;
+            animation-delay: -20s;
+            top: 40%;
+        }
+
+        .bird:nth-child(11) {
+            animation-duration: 32s;
+            animation-delay: -8s;
+            top: 50%;
+        }
+
+        @keyframes fly-bird {
+            0% {
+                left: -100px;
+                transform: scaleX(1);
+            }
+            49.9% {
+                transform: scaleX(1);
+            }
+            50% {
+                transform: scaleX(-1);
+            }
+            100% {
+                left: 100vw;
+                transform: scaleX(-1);
+            }
+        }
+
+        /* Different bird species */
+        .bird.eagle::after { content: '🦅'; }
+        .bird.dove::after { content: '🕊️'; }
+        .bird.duck::after { content: '🦆'; }
+        .bird.swan::after { content: '🦢'; }
+        .bird.owl::after { content: '🦉'; }
+        .bird.flamingo::after { content: '🦩'; }
+        .bird.peacock::after { content: '🦚'; }
+        .bird.turkey::after { content: '🦃'; }
+
+        /* Varying heights during flight */
+        @keyframes fly-bird {
+            0% {
+                left: -100px;
+                transform: scaleX(1) translateY(0);
+            }
+            25% {
+                transform: scaleX(1) translateY(-30px);
+            }
+            50% {
+                transform: scaleX(-1) translateY(-10px);
+            }
+            75% {
+                transform: scaleX(-1) translateY(-40px);
+            }
+            100% {
+                left: 100vw;
+                transform: scaleX(-1) translateY(-20px);
+            }
+        }
+
+        .bird.eagle {
+            animation-duration: 25s;
+            font-size: 3rem;
+        }
+
+        .bird.dove {
+            animation-duration: 35s;
+            font-size: 2rem;
+        }
+
+        .bird.duck {
+            animation-duration: 40s;
+            font-size: 2.2rem;
+        }
+
+        .bird.swan {
+            animation-duration: 38s;
+            font-size: 2.8rem;
+        }
+
+        .bird.owl {
+            animation-duration: 45s;
+            font-size: 2rem;
+        }
+
+        .bird.flamingo {
+            animation-duration: 30s;
+            font-size: 2.5rem;
+        }
+
+        .bird.peacock {
+            animation-duration: 42s;
+            font-size: 2.6rem;
+        }
+
+        .bird.turkey {
+            animation-duration: 50s;
+            font-size: 2.3rem;
+        }
+
+        /* Sun */
+        .sun {
+            position: absolute;
+            top: 8%;
+            right: 15%;
+            font-size: 5rem;
+            animation: sun-glow 4s ease-in-out infinite;
+        }
+
+        @keyframes sun-glow {
+            0%, 100% {
+                transform: scale(1);
+                filter: brightness(1);
+            }
+            50% {
+                transform: scale(1.1);
+                filter: brightness(1.2);
+            }
+        }
+
+        /* Title */
+        .title {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+            color: #fff;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+            font-weight: 300;
+            letter-spacing: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="sky">
+        <!-- Clouds -->
+        <div class="cloud">☁️</div>
+        <div class="cloud">☁️</div>
+        <div class="cloud">☁️</div>
+        <div class="cloud">☁️</div>
+        <div class="cloud">☁️</div>
+
+        <!-- Sun -->
+        <div class="sun">☀️</div>
+
+        <!-- Flying Birds -->
+        <div class="bird eagle" style="animation-delay: 0s; top: 25%;"></div>
+        <div class="bird dove" style="animation-delay: -5s; top: 40%;"></div>
+        <div class="bird duck" style="animation-delay: -10s; top: 55%;"></div>
+        <div class="bird swan" style="animation-delay: -15s; top: 35%;"></div>
+        <div class="bird owl" style="animation-delay: -20s; top: 60%;"></div>
+        <div class="bird flamingo" style="animation-delay: -8s; top: 45%;"></div>
+        <div class="bird peacock" style="animation-delay: -12s; top: 30%;"></div>
+        <div class="bird turkey" style="animation-delay: -18s; top: 50%;"></div>
+
+        <!-- Title -->
+        <div class="title">🐦 Flying Birds 🐦</div>
+    </div>
+</body>
+</html>
